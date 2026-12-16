@@ -16,6 +16,8 @@ struct PasswordView: View {
     @State private var showAlert: Bool = false
     @State private var alertMessage: String = ""
     @State private var alertTitle: String = ""
+    
+    @State private var isLoading = false
 
     @State private var password: String = ""
 
@@ -58,9 +60,13 @@ struct PasswordView: View {
 
                 Spacer()
 
-                ArrowButton(isDisabled: !isPasswordValid(password)) {
+                ArrowButton(isDisabled: !isPasswordValid(password) || isLoading) {
                     signup.password = password
-                    Task { await register() }
+                    Task {
+                        isLoading = true
+                        await register()
+                        isLoading = false
+                    }
                 }
                 .frame(maxWidth: .infinity, alignment: .center)
                 .padding(.bottom, 30)
